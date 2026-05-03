@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  /* Blue & White Theme */
+  --color-primary: #1E3A8A;
+  --color-primary-foreground: #FFFFFF;
+  --color-primary-light: #3B82F6;
+  --color-primary-dark: #1E2D5B;
+
+  --color-secondary: #60A5FA;
+  --color-secondary-foreground: #FFFFFF;
+
+  --color-accent: #2563EB;
+  --color-accent-foreground: #FFFFFF;
+
+  --color-neutral: #94A3B8;
+  --color-neutral-light: #F0F4FF;
+  --color-neutral-border: #DBEAFE;
+
+  --color-background: #FFFFFF;
+  --color-surface: #F0F4FF;
+
+  /* Font */
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  /* Premium shadows */
+  --shadow-premium: 0 4px 6px -1px rgba(30, 58, 138, 0.06), 0 2px 4px -2px rgba(30, 58, 138, 0.04);
+}
+
+@layer base {
+  :root {
+    --background: #FFFFFF;
+    --foreground: #1E3A8A;
+    --surface: #F0F4FF;
+    --radius: 0.75rem;
+  }
+
+  body {
+    @apply bg-surface text-primary antialiased;
+  }
+}
+
+@layer utilities {
+  .fade-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .p-margin-page {
+    padding: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .p-margin-page {
+      padding: 1rem;
+    }
+  }
+
+  .shimmer {
+    animation: shimmer 2s infinite;
+    background: linear-gradient(90deg, #F0F4FF 25%, #DBEAFE 50%, #F0F4FF 75%);
+    background-size: 200% 100%;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(219, 234, 254, 0.5);
+  }
+}
+
+/* Material Symbols support */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined' !important;
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar for blue theme */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F0F4FF;
+}
+::-webkit-scrollbar-thumb {
+  background: #93C5FD;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #60A5FA;
+}
+
+/* Legacy support for design-system classes if needed */
+@import "../src/styles/design-system.css";

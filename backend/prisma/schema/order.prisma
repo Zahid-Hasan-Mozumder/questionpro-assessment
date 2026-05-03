@@ -1,0 +1,35 @@
+model Order {
+  id             String      @id @default(uuid())
+  userId         String
+  cartId         String
+  totalPrice     Float
+  status         OrderStatus @default(PENDING)
+  trackingNumber String?     @unique
+
+  user  User        @relation(fields: [userId], references: [id])
+  cart  Cart        @relation(fields: [cartId], references: [id])
+  items OrderItem[]
+
+  createdAt DateTime @default(now())
+}
+
+enum OrderStatus {
+  PENDING
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+model OrderItem {
+  id            String @id @default(uuid())
+  orderId       String
+  groceryItemId String
+  quantity      Int
+  price         Float // Price at the time of order
+
+  order       Order       @relation(fields: [orderId], references: [id])
+  groceryItem GroceryItem @relation(fields: [groceryItemId], references: [id])
+
+  createdAt DateTime @default(now())
+}

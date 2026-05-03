@@ -1,0 +1,13 @@
+model GroceryItem {
+  id          String  @id @default(uuid())
+  name        String
+  price       Float
+  description String?
+  inventory   Int     @default(0)
+
+  orderItems OrderItem[]
+  cartItems  CartItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
